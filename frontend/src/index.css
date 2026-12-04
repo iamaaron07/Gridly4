@@ -1,0 +1,26 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: #d4f27a; color: #0b1f17; }
+}
+
+@layer components {
+  .label { @apply text-xs font-medium uppercase tracking-wide text-charcoal-500; }
+  .input {
+    @apply w-full rounded-lg border border-paper-200 bg-white px-3 py-2 text-sm text-charcoal shadow-sm
+      placeholder:text-charcoal-300 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20
+      disabled:bg-paper-100 disabled:text-charcoal-400;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+.recharts-cartesian-axis-tick-value { font-size: 11px; fill: #5b6560; }
+.recharts-legend-item-text { font-size: 12px; color: #3d4541 !important; }

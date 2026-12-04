@@ -1,0 +1,20 @@
+# Gridly4 backend – versions verified in development (Python 3.13, 2026-12-02)
+fastapi==0.115.14
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.16.3
+email-validator==2.4.0
+SQLAlchemy==2.0.58
+alembic==1.20.1
+psycopg[binary]==3.3.9
+PyJWT==2.15.0
+bcrypt==5.1.0
+python-multipart==0.0.32
+slowapi==0.1.10
+httpx==0.29.0
+web3==8.0.0
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+# optional: real MQTT handshake in the MQTT meter adapter
+# paho-mqtt>=2.1
