@@ -516,6 +516,26 @@ For the verified implementation status of individual features, see [FEATURES.md]
 
 ---
 
+## ☁️ Production Deployment (Render + Vercel + Neon)
+
+- **Backend (Render, native Python runtime, root directory `backend/`)**: the start command must run
+  migrations and the idempotent seed before the server, exactly like the Docker image does:
+
+  ```
+  alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  ```
+
+  Running only `uvicorn` leaves the database without Gridly's tables (`relation "users" does not exist`).
+  `python -m app.seed` skips demo data once it exists and refuses `--reset` in production.
+- **Database (Neon)**: Render's `DATABASE_URL` must use the `postgresql+psycopg://` scheme with `sslmode=require`.
+  Running `alembic` locally migrates whatever `DATABASE_URL` your local `.env` points to (normally
+  `localhost`), not Neon, so a local `0001 (head)` says nothing about production.
+- **Frontend (Vercel, root directory `frontend/`)**: set `VITE_API_URL` to `https://<backend>/api`;
+  `frontend/vercel.json` rewrites client-side routes to `index.html` so deep links and refreshes work.
+  Add the Vercel URL to the backend's `CORS_ORIGINS`.
+
+---
+
 ## 📚 Documentation
 
 | Document | Description |
