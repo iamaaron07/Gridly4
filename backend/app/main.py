@@ -50,17 +50,30 @@ for r in (auth.router, communities.router, marketplace.router, analytics.router,
     app_.include_router(r, prefix="/api")
 
 
+
 @app_.get("/api/health")
 def health():
     db_ok = True
+    db_error = None
+
     try:
         db = SessionLocal()
-        db.execute(text("select 1"))
+        db.execute(text("SELECT 1"))
         db.close()
-    except Exception:  # noqa: BLE001
+    except Exception as exc:
         db_ok = False
-    return {"status": "ok" if db_ok else "degraded", "database": db_ok, "blockchain_mode": settings.blockchain_mode,
-            "demo_mode": settings.demo_mode, "version": "1.0.0"}
+        db_error = str(exc)
+        log.exception("Database health check failed")
+
+    return {
+        "status": "ok" if db_ok else "degraded",
+        "database": db_ok,
+        "database_error": db_error,
+        "blockchain_mode": settings.blockchain_mode,
+        "demo_mode": settings.demo_mode,
+        "version": "1.0.0"
+    }
+
 
 
 app = app_  # uvicorn app.main:app
